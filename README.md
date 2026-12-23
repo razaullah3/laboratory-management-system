@@ -1,8 +1,16 @@
-# Laboratory Management System (Django)
+<h1 align="center">🧪 City Lab</h1>
+<p align="center"><b>Laboratory Management System</b><br>Patients, test orders, billing, results and accounts for a small lab.</p>
+<p align="center">
+<img src="https://img.shields.io/badge/Python-3-1f3b73?logo=python&logoColor=white">
+<img src="https://img.shields.io/badge/Django-5-0d1730?logo=django&logoColor=white">
+<img src="https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white">
+<img src="https://img.shields.io/badge/SQLite-database-d4af37?logo=sqlite&logoColor=white">
+<img src="https://img.shields.io/badge/tests-passing-2ea44f">
+</p>
 
-A web app for a small medical laboratory: patients, test orders, billing, results, printable reports, doctor referrals, expenses and accounts. A final-year project idea, rebuilt in Python and Django.
+![Dashboard](screenshots/dashboard.png)
 
-## Features
+## ✨ Features
 - Login with two roles: **admin** (everything) and **reception** (patients, orders, results, reports)
 - Patient registration and search
 - Test price list with units and normal ranges
@@ -12,7 +20,7 @@ A web app for a small medical laboratory: patients, test orders, billing, result
 - Expenses and an accounts summary for any date range
 - Mobile friendly (Bootstrap 5), automated tests
 
-## Screenshots
+## 📸 Screens
 | Dashboard | New order |
 |---|---|
 | ![Dashboard](screenshots/dashboard.png) | ![New order](screenshots/new-order.png) |
@@ -20,7 +28,7 @@ A web app for a small medical laboratory: patients, test orders, billing, result
 
 All names and numbers shown are made-up demo data.
 
-## Run it
+## 🚀 Run it
 ```bash
 python -m venv venv
 venv\Scripts\activate          # Linux/Mac: source venv/bin/activate

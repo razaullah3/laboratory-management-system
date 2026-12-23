@@ -3,3 +3,4 @@ __pycache__/
 *.sqlite3
 .secret_key
 demo_login.txt
+server.log
