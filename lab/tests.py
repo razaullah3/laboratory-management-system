@@ -26,6 +26,7 @@ class LabFlowTests(TestCase):
         response = self.client.get(reverse('dashboard'))
         self.assertEqual(response.status_code, 302)
         self.assertIn('/login/', response.url)
+        self.assertEqual(self.client.get(response.url).status_code, 200)
 
     def test_bill_totals_and_commission(self):
         self.client.force_login(self.user)
