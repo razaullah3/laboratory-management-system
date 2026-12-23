@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="row justify-content-center mt-5"><div class="col-md-4"><div class="card p-4">
+<h1 class="h4 mb-3">Laboratory Management System</h1>
+{% if form.errors %}<div class="alert alert-danger">Wrong username or password.</div>{% endif %}
+<form method="post">{% csrf_token %}
+<label class="form-label">Username</label><input name="username" class="form-control mb-3" required autofocus>
+<label class="form-label">Password</label><input name="password" type="password" class="form-control mb-3" required>
+<button class="btn btn-primary w-100">Login</button></form>
+</div></div></div>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between mb-3"><h1 class="h3">Tests and prices</h1><a class="btn btn-primary" href="{% url 'test_new' %}">New test</a></div>
+<div class="card p-3"><table class="table mb-0"><thead><tr><th>Name</th><th>Price</th><th>Unit</th><th>Normal range</th><th></th></tr></thead><tbody>
+{% for t in tests %}<tr><td>{{ t.name }}</td><td>Rs {{ t.price|floatformat:0 }}</td><td>{{ t.unit }}</td><td>{{ t.normal_range }}</td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{% url 'test_edit' t.pk %}">Edit</a></td></tr>{% endfor %}</tbody></table></div>{% endblock %}

@@ -1,0 +1,2 @@
+<p class="mb-3"><b>{{ order.patient }}</b> · {{ order.patient.age }} years · {{ order.patient.get_gender_display }}<br>
+Order #{{ order.pk }} · {{ order.date|date:"d M Y, h:i A" }}{% if order.doctor %} · Referred by {{ order.doctor }}{% endif %}</p>

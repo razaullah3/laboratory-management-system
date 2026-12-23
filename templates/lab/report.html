@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="card p-4"><h1 class="h4">City Lab · Test Report</h1>{% include "lab/_patient.html" %}
+{% if not order.completed %}<div class="alert alert-warning">Some results are still pending.</div>{% endif %}
+<table class="table"><thead><tr><th>Test</th><th>Result</th><th>Unit</th><th>Normal range</th></tr></thead><tbody>
+{% for i in order.items.all %}<tr><td>{{ i.test.name }}</td><td><b>{{ i.result|default:"Pending" }}</b></td><td>{{ i.test.unit }}</td><td>{{ i.test.normal_range }}</td></tr>{% endfor %}
+</tbody></table><button class="btn btn-primary d-print-none" data-print>Print / Save as PDF</button></div>{% endblock %}

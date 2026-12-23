@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h3">Accounts</h1>
+<form class="card p-3 mb-3"><div class="row g-3 align-items-end"><div class="col-md-4"><label class="form-label">From</label>{{ form.start }}</div><div class="col-md-4"><label class="form-label">To</label>{{ form.end }}</div><div class="col-md-4"><button class="btn btn-primary w-100">Show</button></div></div></form>
+<div class="row g-3 mb-3">
+<div class="col-6 col-lg-2"><div class="card stat p-3"><b>{{ billed|floatformat:0 }}</b>Billed</div></div>
+<div class="col-6 col-lg-2"><div class="card stat p-3"><b>{{ collected|floatformat:0 }}</b>Collected</div></div>
+<div class="col-6 col-lg-2"><div class="card stat p-3"><b>{{ due|floatformat:0 }}</b>Due</div></div>
+<div class="col-6 col-lg-2"><div class="card stat p-3"><b>{{ commission|floatformat:0 }}</b>Commission</div></div>
+<div class="col-6 col-lg-2"><div class="card stat p-3"><b>{{ spent|floatformat:0 }}</b>Expenses</div></div>
+<div class="col-6 col-lg-2"><div class="card stat p-3"><b>{{ net|floatformat:0 }}</b>Net</div></div></div>
+<div class="card p-3"><h2 class="h5">Doctor commission</h2><table class="table mb-0"><thead><tr><th>Doctor</th><th>Orders</th><th class="text-end">Commission</th></tr></thead><tbody>
+{% for name, row in doctors %}<tr><td>{{ name }}</td><td>{{ row.orders }}</td><td class="text-end">Rs {{ row.commission|floatformat:0 }}</td></tr>{% empty %}<tr><td colspan="3" class="text-muted">No referrals in this period.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

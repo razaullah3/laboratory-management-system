@@ -1,0 +1,7 @@
+body{background:#eef2f7}
+.navbar{background:linear-gradient(90deg,#0d1730,#1f3b73)}
+.card{border:0;border-radius:14px;box-shadow:0 6px 20px rgba(13,23,48,.08)}
+.stat b{font-size:1.9rem;display:block;color:#1f3b73}
+table{background:#fff}
+.tests-list div div{padding:6px 0}
+@media print{body{background:#fff}.card{box-shadow:none}}

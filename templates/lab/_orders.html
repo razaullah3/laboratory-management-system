@@ -1,0 +1,7 @@
+<div class="table-responsive"><table class="table table-hover align-middle mb-0">
+<thead><tr><th>#</th><th>Patient</th><th>Date</th><th>Total</th><th>Due</th><th>Report</th><th></th></tr></thead>
+<tbody>{% for o in orders %}<tr>
+<td>{{ o.pk }}</td><td>{{ o.patient.name }}</td><td>{{ o.date|date:"d M Y" }}</td><td>Rs {{ o.total|floatformat:0 }}</td><td>Rs {{ o.due|floatformat:0 }}</td>
+<td>{% if o.completed %}<span class="badge text-bg-success">Ready</span>{% else %}<span class="badge text-bg-warning">Pending</span>{% endif %}</td>
+<td class="text-nowrap text-end"><a class="btn btn-sm btn-outline-secondary" href="{% url 'bill' o.pk %}">Bill</a> <a class="btn btn-sm btn-outline-primary" href="{% url 'results' o.pk %}">Results</a> <a class="btn btn-sm btn-outline-success" href="{% url 'report' o.pk %}">Report</a></td>
+</tr>{% empty %}<tr><td colspan="7" class="text-muted">No orders yet.</td></tr>{% endfor %}</tbody></table></div>

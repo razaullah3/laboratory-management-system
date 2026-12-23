@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<div class="card p-4"><h1 class="h4">City Lab · Bill</h1>{% include "lab/_patient.html" %}
+<table class="table"><thead><tr><th>Test</th><th class="text-end">Price</th></tr></thead><tbody>
+{% for i in order.items.all %}<tr><td>{{ i.test.name }}</td><td class="text-end">Rs {{ i.price|floatformat:0 }}</td></tr>{% endfor %}
+<tr><th>Discount</th><th class="text-end">Rs {{ order.discount|floatformat:0 }}</th></tr>
+<tr><th>Total</th><th class="text-end">Rs {{ order.total|floatformat:0 }}</th></tr>
+<tr><td>Paid</td><td class="text-end">Rs {{ order.paid|floatformat:0 }}</td></tr>
+<tr><th>Due</th><th class="text-end">Rs {{ order.due|floatformat:0 }}</th></tr></tbody></table>
+<div class="d-print-none d-flex gap-2"><button class="btn btn-primary" data-print>Print</button>
+{% if order.due > 0 %}<form method="post" action="{% url 'receive_due' order.pk %}">{% csrf_token %}<button class="btn btn-success">Receive due amount</button></form>{% endif %}
+<a class="btn btn-outline-primary" href="{% url 'results' order.pk %}">Enter results</a></div></div>{% endblock %}

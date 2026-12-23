@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3">Dashboard</h1>
+<div><a class="btn btn-outline-primary" href="{% url 'patient_new' %}">New patient</a> <a class="btn btn-primary" href="{% url 'order_new' %}">New order</a></div></div>
+<div class="row g-3 mb-4">
+<div class="col-6 col-lg"><div class="card stat p-3"><b>{{ patients }}</b>Patients</div></div>
+<div class="col-6 col-lg"><div class="card stat p-3"><b>{{ today_orders }}</b>Orders today</div></div>
+<div class="col-6 col-lg"><div class="card stat p-3"><b>Rs {{ today_income|floatformat:0 }}</b>Collected today</div></div>
+<div class="col-6 col-lg"><div class="card stat p-3"><b>{{ pending }}</b>Pending reports</div></div>
+<div class="col-6 col-lg"><div class="card stat p-3"><b>Rs {{ due|floatformat:0 }}</b>Due amount</div></div>
+</div>
+<div class="card p-3"><h2 class="h5">Recent orders</h2>{% include "lab/_orders.html" with orders=recent %}</div>
+{% endblock %}

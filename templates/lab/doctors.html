@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between mb-3"><h1 class="h3">Referring doctors</h1><a class="btn btn-primary" href="{% url 'doctor_new' %}">New doctor</a></div>
+<div class="card p-3"><table class="table mb-0"><thead><tr><th>Name</th><th>Phone</th><th>Commission</th><th></th></tr></thead><tbody>
+{% for d in doctors %}<tr><td>{{ d.name }}</td><td>{{ d.phone }}</td><td>{{ d.commission_percent|floatformat:0 }}%</td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{% url 'doctor_edit' d.pk %}">Edit</a></td></tr>{% endfor %}</tbody></table></div>{% endblock %}

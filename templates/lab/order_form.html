@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h3">New order</h1>
+<form method="post" class="card p-4">{% csrf_token %}{{ form.non_field_errors }}
+<div class="row g-3"><div class="col-md-6"><label class="form-label">Patient</label>{{ form.patient }}{{ form.patient.errors }}</div>
+<div class="col-md-6"><label class="form-label">Referred by</label>{{ form.doctor }}{{ form.doctor.errors }}</div></div>
+<label class="form-label mt-3">Tests</label><div class="tests-list">{{ form.tests }}</div>{{ form.tests.errors }}
+<div class="row g-3 mt-1"><div class="col-md-6"><label class="form-label">Discount (Rs)</label>{{ form.discount }}{{ form.discount.errors }}</div>
+<div class="col-md-6"><label class="form-label">Paid now (Rs)</label>{{ form.paid }}{{ form.paid.errors }}</div></div>
+<button class="btn btn-primary mt-4">Create bill</button></form>{% endblock %}
